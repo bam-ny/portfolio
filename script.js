@@ -16,6 +16,37 @@ document.querySelectorAll(".nav-toggle").forEach((toggle) => {
   });
 });
 
+// Fan of cards (About page)
+document.querySelectorAll(".card-fan").forEach((fan) => {
+  const cards = fan.querySelectorAll(".fan-card");
+  cards.forEach((card) => {
+    card.addEventListener("click", () => {
+      const wasPicked = card.classList.contains("is-picked");
+      cards.forEach((c) => {
+        c.classList.remove("is-picked");
+        c.setAttribute("aria-pressed", "false");
+      });
+      if (!wasPicked) {
+        card.classList.add("is-picked");
+        card.setAttribute("aria-pressed", "true");
+      }
+      fan.classList.toggle("has-picked", !wasPicked);
+    });
+  });
+});
+
+// Close a picked card when clicking anywhere outside the fan
+document.addEventListener("click", (e) => {
+  document.querySelectorAll(".card-fan.has-picked").forEach((fan) => {
+    if (fan.contains(e.target)) return;
+    fan.classList.remove("has-picked");
+    fan.querySelectorAll(".fan-card.is-picked").forEach((card) => {
+      card.classList.remove("is-picked");
+      card.setAttribute("aria-pressed", "false");
+    });
+  });
+});
+
 // Sidebar scrollspy for case study pages
 const sections = document.querySelectorAll(".case-section[id]");
 const sidebarLinks = document.querySelectorAll(".case-sidebar a");
